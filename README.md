@@ -1,73 +1,34 @@
-# BLACK BUN 🍔
+# Black Bun 🍔
 
-A modern, responsive burger restaurant website built with React and Vite.
+A fictional gourmet burger restaurant website built with React and Vite.  
+The project focuses on a modern, premium user experience with an interactive menu, shopping cart, and checkout flow.
 
-Black Bun is a fictional gourmet burger restaurant website created as a frontend portfolio project. It features a dark, elegant visual identity and an interactive ordering experience.
+## Live Demo
+
+[Visit Black Bun](https://black-bun-phi.vercel.app)
 
 ## Features
 
 - Responsive design for desktop, tablet, and mobile.
-- Interactive product menu with categories.
-- Shopping cart with quantity controls.
-- Cart persistence using localStorage.
-- Interactive checkout form.
-- Demo order confirmation.
-- Dynamic price calculations.
+- Modern dark luxury visual identity.
+- Interactive navigation.
+- Hero section with background video.
+- Best Sellers section.
+- Explore Menu with product categories.
+- Shopping cart with quantity controls and item removal.
+- Cart data persistence using localStorage.
+- Interactive About section with tabs.
+- Checkout form with demo order confirmation.
 
 ## Technologies
 
 - React
-- JavaScript
 - Vite
+- JavaScript
 - CSS
-- Context API
+- React Context API
 - useReducer
 - localStorage
-
-## Demo Notice
-
-This is a frontend portfolio project.
-
-The checkout simulates an ordering experience. No real orders are placed and no payments are processed.
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/petersonduarte-PT-BR/black-bun.git
-```
-
-Navigate to the project folder:
-
-```bash
-cd black-bun
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-## Available Scripts
-
-| Command           | Description                   |
-| ----------------- | ----------------------------- |
-| `npm run dev`     | Starts the development server |
-| `npm run build`   | Creates a production build    |
-| `npm run lint`    | Runs ESLint                   |
-| `npm run preview` | Previews the production build |
-
-## Author
-
-Developed as a frontend portfolio project.
 
 ## Screenshots
 
@@ -79,6 +40,53 @@ Developed as a frontend portfolio project.
 
 ![Black Bun Menu](public/screenshots/menu.png)
 
-### Cart
+### Shopping Cart
 
 ![Black Bun Cart](public/screenshots/cart.png)
+
+## Demo Notice
+
+Black Bun is a fictional restaurant created for portfolio and educational purposes.
+
+This project is a frontend demonstration. It does not process real payments or place actual orders.
+
+## Getting Started
+
+To run the project locally:
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/petersonduarte-PT-BR/black-bun.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd black-bun
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+## Available Scripts
+
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Starts the development server     |
+| `npm run build`   | Builds the project for production |
+| `npm run preview` | Previews the production build     |
+| `npm run lint`    | Runs ESLint                       |
+
+## Author
+
+Created by [petersonduarte-PT-BR](https://github.com/petersonduarte-PT-BR).

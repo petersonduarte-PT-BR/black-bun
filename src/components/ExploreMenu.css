@@ -1,0 +1,238 @@
+
+.explore-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  animation: exploreFade 0.3s ease;
+}
+
+.explore-panel {
+  width: 100%;
+  max-width: 1150px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #1b1a18;
+  color: white;
+  border: 1px solid #39332e;
+  padding: 45px;
+  box-sizing: border-box;
+}
+
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #39332e;
+  padding-bottom: 30px;
+}
+
+.explore-header p {
+  color: #e87932;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.explore-header h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 3px;
+  margin: 12px 0 0;
+}
+
+.explore-close {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.explore-close:hover {
+  color: #e87932;
+}
+
+.explore-categories {
+  display: flex;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.explore-categories button {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  padding: 13px 24px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.explore-categories button:hover,
+.explore-categories button.active {
+  background: #e87932;
+  border-color: #e87932;
+  color: white;
+}
+
+.explore-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.explore-card {
+  background: #242220;
+  border: 1px solid #393633;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-5px);
+}
+
+.explore-card-image {
+  height: 210px;
+  overflow: hidden;
+  background: #302d29;
+}
+
+.explore-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.explore-card:hover img {
+  transform: scale(1.05);
+}
+
+.explore-card-info {
+  padding: 20px;
+}
+
+.explore-card-info h3 {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.explore-card-info p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 44px;
+}
+
+.explore-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.explore-card-bottom strong {
+  color: #e87932;
+  font-size: 17px;
+}
+
+.explore-card-bottom button {
+  background: #e87932;
+  border: none;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.explore-card-bottom button:hover {
+  background: #c85f20;
+}
+
+.explore-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #39332e;
+  padding-top: 25px;
+  margin-top: 40px;
+}
+
+.explore-footer span {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.explore-footer button {
+  background: transparent;
+  border: none;
+  color: #e87932;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@keyframes exploreFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+  .explore-products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore-panel {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 550px) {
+  .explore-overlay {
+    padding: 10px;
+  }
+
+  .explore-panel {
+    padding: 25px 18px;
+  }
+
+  .explore-products {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-categories {
+    gap: 8px;
+  }
+
+  .explore-categories button {
+    flex: 1;
+    padding: 12px 5px;
+    font-size: 10px;
+  }
+
+  .explore-card-image {
+    height: 220px;
+  }
+
+  .explore-footer {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+.explore-card-bottom button.added {
+  background: #4d754d;
+  color: white;
+}

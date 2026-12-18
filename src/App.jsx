@@ -1,9 +1,30 @@
+
+import { useContext, useState } from 'react'
+import { CartContext } from './context/CartContext'
 import Footer from './components/Footer'
 import About from './components/About'
-import Menu from './components/Menu'
+import BestSellers from './components/BestSellers'
+import Cart from './components/Cart'
+import Checkout from './components/Checkout'
+import ExploreMenu from './components/ExploreMenu'
 import './App.css'
 
 function App() {
+  const { state } = useContext(CartContext)
+
+  const [isCartOpen, setIsCartOpen] = useState(false)
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
+  const [isExploreOpen, setIsExploreOpen] = useState(false)
+
+  const totalItems = state.items.reduce(
+    (total, item) => total + item.quantity,
+    0
+  )
+
+  if (isCheckoutOpen) {
+    return <Checkout onBack={() => setIsCheckoutOpen(false)} />
+  }
+
   return (
     <>
       <header>
@@ -15,11 +36,29 @@ function App() {
           <a href="#about">About</a>
         </nav>
 
-        <button>Order Now</button>
+        <button onClick={() => setIsCartOpen(true)}>
+          CART ({totalItems})
+        </button>
       </header>
 
+      {isCartOpen && (
+        <>
+          <div
+            className="cart-overlay"
+            onClick={() => setIsCartOpen(false)}
+          ></div>
+
+          <Cart
+            onClose={() => setIsCartOpen(false)}
+            onCheckout={() => {
+              setIsCartOpen(false)
+              setIsCheckoutOpen(true)
+            }}
+          />
+        </>
+      )}
+
       <main>
-        {/* HERO SECTION */}
         <section id="home" className="hero">
           <video
             className="hero-video"
@@ -47,18 +86,22 @@ function App() {
               Made for those who expect more.
             </p>
 
-            <button>Explore Our Menu</button>
+            <button onClick={() => setIsExploreOpen(true)}>
+              Explore Our Menu
+            </button>
           </div>
         </section>
 
-        {/* MENU SECTION */}
-        <Menu />
+        <BestSellers onExplore={() => setIsExploreOpen(true)} />
 
-        {/* ABOUT SECTION */}
         <About />
-
       </main>
+
       <Footer />
+
+      {isExploreOpen && (
+        <ExploreMenu onClose={() => setIsExploreOpen(false)} />
+      )}
     </>
   )
 }

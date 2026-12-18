@@ -121,3 +121,17 @@
 .burger-card img {
   transition: transform 0.4s ease;
 }
+
+
+.order-button {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.order-button:hover {
+  transform: translateY(-2px);
+}
+
+.order-button.added {
+  background: #426b43;
+  color: white;
+}

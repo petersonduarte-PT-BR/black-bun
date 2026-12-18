@@ -1,28 +1,26 @@
 
+import { useContext, useState } from 'react'
+import { CartContext } from '../context/CartContext'
 import './Menu.css'
-
-const burgers = [
-  {
-    name: 'The Classic',
-    description: 'Juicy beef, melted cheddar, lettuce and our signature sauce.',
-    price: '$12.90',
-    image: '/images/classic-burger.jpeg',
-  },
-  {
-    name: 'Smoke & Bacon',
-    description: 'Smoky bacon, double cheddar and caramelized onions.',
-    price: '$15.90',
-    image: '/images/bacon-burger.jpeg',
-  },
-  {
-    name: 'Crispy Chicken',
-    description: 'Crispy chicken, fresh lettuce and creamy house sauce.',
-    price: '$13.90',
-    image: '/images/chicken-burger.jpeg',
-  },
-]
+import burgers from '../data/burgers'
 
 function Menu() {
+  const { dispatch } = useContext(CartContext)
+  const [addedItem, setAddedItem] = useState(null)
+
+  function handleAddToCart(burger) {
+    dispatch({
+      type: 'ADD_ITEM',
+      payload: burger,
+    })
+
+    setAddedItem(burger.id)
+
+    setTimeout(() => {
+      setAddedItem(null)
+    }, 1200)
+  }
+
   return (
     <section className="menu" id="menu">
       <div className="menu-heading">
@@ -35,22 +33,28 @@ function Menu() {
 
       <div className="menu-grid">
         {burgers.map((burger) => (
-          <article className="burger-card" key={burger.name}>
+          <article className="burger-card" key={burger.id}>
             <img src={burger.image} alt={burger.name} />
 
             <div className="burger-info">
               <h3>{burger.name}</h3>
               <p>{burger.description}</p>
-              <span>{burger.price}</span>
-<button className="order-button">
-  ADD TO ORDER
-</button>
 
+              <span>
+                {new Intl.NumberFormat('en-US', {
+                  style: 'currency',
+                  currency: 'USD',
+                }).format(burger.price)}
+              </span>
 
-
-
-
-
+              <button
+                className={`order-button ${
+                  addedItem === burger.id ? 'added' : ''
+                }`}
+                onClick={() => handleAddToCart(burger)}
+              >
+                {addedItem === burger.id ? 'ADDED ✓' : 'ADD TO ORDER'}
+              </button>
             </div>
           </article>
         ))}

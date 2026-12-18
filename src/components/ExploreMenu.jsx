@@ -10,21 +10,21 @@ const categories = {
       name: 'THE CLASSIC',
       description: 'Classic beef, fresh lettuce, tomato and house sauce.',
       price: 12.90,
-      image: '/images/classic-burger.jpg',
+      image: '/images/classic-burger.jpeg',
     },
     {
       id: 'bacon',
       name: 'SMOKE & BACON',
       description: 'Smoky bacon, melted cheese and signature sauce.',
       price: 15.90,
-      image: '/images/bacon-burger.jpg',
+      image: '/images/bacon-burger.jpeg',
     },
     {
       id: 'chicken',
       name: 'CRISPY CHICKEN',
       description: 'Crispy chicken, fresh lettuce and creamy sauce.',
       price: 13.90,
-      image: '/images/chicken-burger.jpg',
+      image: '/images/chicken-burger.jpeg',
     },
   ],
 
@@ -34,14 +34,14 @@ const categories = {
       name: 'GOLDEN FRIES',
       description: 'Golden and crispy classic french fries.',
       price: 5.90,
-      image: '/images/french-fries.jpg',
+      image: '/images/french-fries.jpeg',
     },
     {
       id: 'onion',
       name: 'ONION RINGS',
       description: 'Crispy golden onion rings.',
       price: 6.90,
-      image: '/images/onion-rings.jpg',
+      image: '/images/onion-rings.jpeg',
     },
   ],
 
@@ -51,14 +51,14 @@ const categories = {
       name: 'EXTRA CHEESE',
       description: 'Add an extra layer of melted cheese.',
       price: 2.00,
-      image: '/images/extra-cheese.jpg',
+      image: '/images/extra-cheese.jpeg',
     },
     {
       id: 'bacon-extra',
       name: 'EXTRA BACON',
       description: 'More smoky and crispy bacon.',
       price: 2.50,
-      image: '/images/bacon-extra.jpg',
+      image: '/images/bacon-extra.jpeg',
     },
   ],
 }
@@ -127,7 +127,7 @@ function ExploreMenu({ onClose }) {
           </button>
         </div>
 
-        <div className="explore-products">
+        <div className={`explore-products ${activeCategory}`}>
           {categories[activeCategory].map((item) => (
             <article className="explore-card" key={item.id}>
               <div className="explore-card-image">

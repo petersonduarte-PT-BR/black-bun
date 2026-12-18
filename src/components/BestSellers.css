@@ -108,19 +108,33 @@
   background: #c85f20;
 }
 
+/* TABLET */
 @media (max-width: 800px) {
   .best-sellers {
     padding: 80px 6%;
   }
 
   .best-sellers-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  /* CENTRALIZA O TERCEIRO CARD */
+  .best-seller-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 14px);
   }
 }
 
+/* MOBILE */
 @media (max-width: 550px) {
   .best-sellers-grid {
     grid-template-columns: 1fr;
+  }
+
+  .best-seller-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: 100%;
   }
 
   .best-seller-image {

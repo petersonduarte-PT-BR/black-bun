@@ -1,89 +1,47 @@
 
-import { useState, useContext } from 'react'
-import { CartContext } from '../context/CartContext'
+import { useEffect, useRef, useState } from 'react'
+import { useCart } from '../hooks/useCart'
+import { products } from '../data/products'
+import { formatPrice } from '../utils/formatPrice'
+import { MAX_QUANTITY } from '../context/cartRules'
 import './ExploreMenu.css'
-
-const categories = {
-  burgers: [
-    {
-      id: 'classic',
-      name: 'THE CLASSIC',
-      description: 'Classic beef, fresh lettuce, tomato and house sauce.',
-      price: 12.90,
-      image: '/images/classic-burger.jpeg',
-    },
-    {
-      id: 'bacon',
-      name: 'SMOKE & BACON',
-      description: 'Smoky bacon, melted cheese and signature sauce.',
-      price: 15.90,
-      image: '/images/bacon-burger.jpeg',
-    },
-    {
-      id: 'chicken',
-      name: 'CRISPY CHICKEN',
-      description: 'Crispy chicken, fresh lettuce and creamy sauce.',
-      price: 13.90,
-      image: '/images/chicken-burger.jpeg',
-    },
-  ],
-
-  sides: [
-    {
-      id: 'fries',
-      name: 'GOLDEN FRIES',
-      description: 'Golden and crispy classic french fries.',
-      price: 5.90,
-      image: '/images/french-fries.jpeg',
-    },
-    {
-      id: 'onion',
-      name: 'ONION RINGS',
-      description: 'Crispy golden onion rings.',
-      price: 6.90,
-      image: '/images/onion-rings.jpeg',
-    },
-  ],
-
-  extras: [
-    {
-      id: 'cheese',
-      name: 'EXTRA CHEESE',
-      description: 'Add an extra layer of melted cheese.',
-      price: 2.00,
-      image: '/images/extra-cheese.jpeg',
-    },
-    {
-      id: 'bacon-extra',
-      name: 'EXTRA BACON',
-      description: 'More smoky and crispy bacon.',
-      price: 2.50,
-      image: '/images/bacon-extra.jpeg',
-    },
-  ],
-}
 
 function ExploreMenu({ onClose }) {
   const [activeCategory, setActiveCategory] = useState('burgers')
   const [addedItems, setAddedItems] = useState([])
-  const { dispatch } = useContext(CartContext)
+  const { items, addItem } = useCart()
 
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(price)
+  // One timer per product, so the "ADDED" confirmation always lasts 1.2 seconds
+  // after the LAST click on that product (a second quick click does not cut it short).
+  const addedTimers = useRef({})
 
-  function addToCart(item) {
-    dispatch({
-      type: 'ADD_ITEM',
-      payload: item,
-    })
+  // When the panel closes, cancel any timer that is still waiting.
+  useEffect(() => {
+    const timers = addedTimers.current
 
-    setAddedItems((prev) => [...prev, item.id])
+    return () => Object.values(timers).forEach(clearTimeout)
+  }, [])
 
-    setTimeout(() => {
-      setAddedItems((prev) => prev.filter((id) => id !== item.id))
+  const visibleProducts = products.filter(
+    (product) => product.category === activeCategory
+  )
+
+  function addToCart(product) {
+    // Already at the maximum: nothing is added, so do not show the "ADDED" message.
+    const inCart = items.find((item) => item.id === product.id)
+
+    if (inCart && inCart.quantity >= MAX_QUANTITY) return
+
+    addItem(product)
+
+    clearTimeout(addedTimers.current[product.id])
+
+    setAddedItems((previous) =>
+      previous.includes(product.id) ? previous : [...previous, product.id]
+    )
+
+    addedTimers.current[product.id] = setTimeout(() => {
+      setAddedItems((previous) => previous.filter((id) => id !== product.id))
     }, 1200)
   }
 
@@ -128,7 +86,7 @@ function ExploreMenu({ onClose }) {
         </div>
 
         <div className={`explore-products ${activeCategory}`}>
-          {categories[activeCategory].map((item) => (
+          {visibleProducts.map((item) => (
             <article className="explore-card" key={item.id}>
               <div className="explore-card-image">
                 <img src={item.image} alt={item.name} />

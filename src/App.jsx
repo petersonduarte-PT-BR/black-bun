@@ -1,6 +1,6 @@
 
-import { useContext, useState } from 'react'
-import { CartContext } from './context/CartContext'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useCart } from './hooks/useCart'
 import Footer from './components/Footer'
 import About from './components/About'
 import BestSellers from './components/BestSellers'
@@ -9,20 +9,74 @@ import Checkout from './components/Checkout'
 import ExploreMenu from './components/ExploreMenu'
 import './App.css'
 
+// Checkout form fields. They live here (and not inside <Checkout>) because <Checkout>
+// is removed from the screen when the user goes back to the cart; keeping them in App
+// means what the user typed survives that round trip.
+// Memory only: this is personal data, so it is never written to localStorage.
+const EMPTY_CHECKOUT_FORM = {
+  name: '',
+  email: '',
+  address: '',
+  city: '',
+  zip: '',
+}
+
 function App() {
-  const { state } = useContext(CartContext)
+  const { totalItems } = useCart()
 
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
   const [isExploreOpen, setIsExploreOpen] = useState(false)
+  const [checkoutForm, setCheckoutForm] = useState(EMPTY_CHECKOUT_FORM)
 
-  const totalItems = state.items.reduce(
-    (total, item) => total + item.quantity,
-    0
-  )
+  // Refs hold values that must survive re-renders WITHOUT causing a re-render.
+  const homeScrollY = useRef(0) // where the home page was scrolled when checkout opened
+  const wasCheckoutOpen = useRef(false)
+
+  // Opening checkout replaces the whole page, so the browser would keep the old scroll
+  // offset and show the checkout half-scrolled. Instead: jump to the top for checkout,
+  // and put the home page back where the user left it when they come back.
+  // behavior: 'instant' is needed because index.css sets "scroll-behavior: smooth",
+  // which would otherwise animate the jump.
+  useLayoutEffect(() => {
+    if (isCheckoutOpen) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    } else if (wasCheckoutOpen.current) {
+      window.scrollTo({ top: homeScrollY.current, left: 0, behavior: 'instant' })
+    }
+
+    wasCheckoutOpen.current = isCheckoutOpen
+  }, [isCheckoutOpen])
+
+  function openCheckout() {
+    homeScrollY.current = window.scrollY
+    setIsCartOpen(false)
+    setIsCheckoutOpen(true)
+  }
+
+  function backToCart() {
+    setIsCheckoutOpen(false)
+    setIsCartOpen(true)
+  }
+
+  function backToHome() {
+    setIsCheckoutOpen(false)
+  }
+
+  function resetCheckoutForm() {
+    setCheckoutForm(EMPTY_CHECKOUT_FORM)
+  }
 
   if (isCheckoutOpen) {
-    return <Checkout onBack={() => setIsCheckoutOpen(false)} />
+    return (
+      <Checkout
+        formData={checkoutForm}
+        setFormData={setCheckoutForm}
+        onBackToCart={backToCart}
+        onBackToHome={backToHome}
+        onOrderPlaced={resetCheckoutForm}
+      />
+    )
   }
 
   return (
@@ -50,10 +104,7 @@ function App() {
 
           <Cart
             onClose={() => setIsCartOpen(false)}
-            onCheckout={() => {
-              setIsCartOpen(false)
-              setIsCheckoutOpen(true)
-            }}
+            onCheckout={openCheckout}
           />
         </>
       )}

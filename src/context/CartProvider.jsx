@@ -1,25 +1,24 @@
-
-import { createContext, useEffect, useReducer } from 'react'
-
-export const CartContext = createContext()
-
-const initialState = {
-  items: [],
-}
+import { useEffect, useReducer } from 'react'
+import { CartContext } from './cartContext'
+import { MAX_QUANTITY } from './cartRules'
+import { loadCart, sanitizeItem, saveCart } from './cartStorage'
 
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {
-      const existingItem = state.items.find(
-        (item) => item.id === action.payload.id
-      )
+      // sanitizeItem keeps only the known product fields and rejects invalid products.
+      const product = sanitizeItem({ ...action.payload, quantity: 1 })
+
+      if (!product) return state
+
+      const existingItem = state.items.find((item) => item.id === product.id)
 
       if (existingItem) {
         return {
           ...state,
           items: state.items.map((item) =>
-            item.id === action.payload.id
-              ? { ...item, quantity: item.quantity + 1 }
+            item.id === product.id
+              ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY) }
               : item
           ),
         }
@@ -27,10 +26,7 @@ function cartReducer(state, action) {
 
       return {
         ...state,
-        items: [
-          ...state.items,
-          { ...action.payload, quantity: 1 },
-        ],
+        items: [...state.items, product],
       }
     }
 
@@ -39,7 +35,7 @@ function cartReducer(state, action) {
         ...state,
         items: state.items.map((item) =>
           item.id === action.payload
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY) }
             : item
         ),
       }
@@ -64,21 +60,25 @@ function cartReducer(state, action) {
         ),
       }
 
+    case 'CLEAR_CART':
+      return {
+        ...state,
+        items: [],
+      }
+
     default:
       return state
   }
 }
 
 export function CartProvider({ children }) {
-  const [state, dispatch] = useReducer(cartReducer, initialState, () => {
-  const savedCart = localStorage.getItem('black-bun-cart')
+  // The third argument runs once, on the first render: it reads the saved cart
+  // from localStorage and validates it (see cartStorage.js).
+  const [state, dispatch] = useReducer(cartReducer, undefined, loadCart)
 
-  return savedCart ? JSON.parse(savedCart) : initialState
-})
-
-useEffect(() => {
-  localStorage.setItem('black-bun-cart', JSON.stringify(state))
-}, [state])
+  useEffect(() => {
+    saveCart(state)
+  }, [state])
 
   return (
     <CartContext.Provider value={{ state, dispatch }}>

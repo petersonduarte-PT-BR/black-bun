@@ -1,35 +1,41 @@
-# BLACK BUN
+# BLACK BUN 🍔
 
-### Not Just a Burger. An Experience.
+A modern, responsive burger restaurant website built with React and Vite.
 
-Black Bun is a gourmet burger restaurant website built with React and Vite. The project focuses on creating a premium digital experience through modern design, engaging visuals, and responsive layouts.
-
-## Preview
-
-A dark luxury visual identity, warm accents, and immersive food photography.
+Black Bun is a fictional gourmet burger restaurant website created as a frontend portfolio project. It features a dark, elegant visual identity and an interactive ordering experience.
 
 ## Features
 
-- Responsive navigation
-- Hero section with background video
-- Interactive burger menu cards
-- About section
-- Restaurant information and footer
-- Smooth scrolling and hover effects
+- Responsive design for desktop, tablet, and mobile.
+- Interactive product menu with categories.
+- Shopping cart with quantity controls.
+- Cart persistence using localStorage.
+- Interactive checkout form.
+- Demo order confirmation.
+- Dynamic price calculations.
 
-## Tech Stack
+## Technologies
 
 - React
 - JavaScript
-- CSS
 - Vite
+- CSS
+- Context API
+- useReducer
+- localStorage
+
+## Demo Notice
+
+This is a frontend portfolio project.
+
+The checkout simulates an ordering experience. No real orders are placed and no payments are processed.
 
 ## Getting Started
 
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/petersonduarte-PT-BR/black-bun.git
 ```
 
 Navigate to the project folder:
@@ -50,10 +56,29 @@ Start the development server:
 npm run dev
 ```
 
-## Project Status
+## Available Scripts
 
-Currently in development. Future improvements include a functional shopping cart, ordering flow, and checkout experience.
+| Command           | Description                   |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Starts the development server |
+| `npm run build`   | Creates a production build    |
+| `npm run lint`    | Runs ESLint                   |
+| `npm run preview` | Previews the production build |
 
 ## Author
 
-Developed as a personal portfolio project.
+Developed as a frontend portfolio project.
+
+## Screenshots
+
+### Home
+
+![Black Bun Home](public/screenshots/home.png)
+
+### Menu
+
+![Black Bun Menu](public/screenshots/menu.png)
+
+### Cart
+
+![Black Bun Cart](public/screenshots/cart.png)

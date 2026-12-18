@@ -1,28 +1,25 @@
 
-import { useContext } from 'react'
-import { CartContext } from '../context/CartContext'
+import { useCart } from '../hooks/useCart'
+import { formatPrice } from '../utils/formatPrice'
+import { MAX_QUANTITY } from '../context/cartRules'
 import './Cart.css'
 
 function Cart({ onClose, onCheckout }) {
-  const { state, dispatch } = useContext(CartContext)
-
-  const subtotal = state.items.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  )
-
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(price)
+  const {
+    items,
+    totalItems,
+    subtotal,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem,
+  } = useCart()
 
   return (
     <aside className="cart">
       <div className="cart-header">
         <div>
           <h2>YOUR CART</h2>
-          <p>{state.items.length} PRODUCTS</p>
+          <p>{totalItems} {totalItems === 1 ? 'PRODUCT' : 'PRODUCTS'}</p>
         </div>
 
         <button className="close-cart" onClick={onClose}>
@@ -30,11 +27,11 @@ function Cart({ onClose, onCheckout }) {
         </button>
       </div>
 
-      {state.items.length === 0 ? (
+      {items.length === 0 ? (
         <p className="empty-cart">Your cart is empty.</p>
       ) : (
         <div className="cart-items">
-          {state.items.map((item) => (
+          {items.map((item) => (
             <article className="cart-item" key={item.id}>
               <img src={item.image} alt={item.name} />
 
@@ -43,12 +40,7 @@ function Cart({ onClose, onCheckout }) {
 
                 <div className="quantity-controls">
                   <button
-                    onClick={() =>
-                      dispatch({
-                        type: 'DECREASE_QUANTITY',
-                        payload: item.id,
-                      })
-                    }
+                    onClick={() => decreaseQuantity(item.id)}
                   >
                     −
                   </button>
@@ -56,12 +48,8 @@ function Cart({ onClose, onCheckout }) {
                   <span>{item.quantity}</span>
 
                   <button
-                    onClick={() =>
-                      dispatch({
-                        type: 'INCREASE_QUANTITY',
-                        payload: item.id,
-                      })
-                    }
+                    disabled={item.quantity >= MAX_QUANTITY}
+                    onClick={() => increaseQuantity(item.id)}
                   >
                     +
                   </button>
@@ -71,12 +59,7 @@ function Cart({ onClose, onCheckout }) {
 
                 <button
                   className="remove-button"
-                  onClick={() =>
-                    dispatch({
-                      type: 'REMOVE_ITEM',
-                      payload: item.id,
-                    })
-                  }
+                  onClick={() => removeItem(item.id)}
                 >
                   REMOVE
                 </button>
@@ -94,7 +77,7 @@ function Cart({ onClose, onCheckout }) {
 
         <button
           className="checkout-button"
-          disabled={state.items.length === 0}
+          disabled={items.length === 0}
           onClick={onCheckout}
         >
           CHECKOUT

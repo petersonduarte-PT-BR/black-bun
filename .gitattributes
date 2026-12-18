@@ -1,0 +1,17 @@
+# Line endings
+# Store text files with LF in the repository and check them out with LF on every
+# operating system, so Windows (CRLF) and other systems never produce "whole file
+# changed" diffs.
+* text=auto eol=lf
+
+# Binary files: never convert or diff them as text.
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.mp4  binary
+*.webm binary
+*.woff binary
+*.woff2 binary

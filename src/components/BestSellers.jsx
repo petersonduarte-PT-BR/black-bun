@@ -1,37 +1,11 @@
 
+import { bestSellerIds, getProductById } from '../data/products'
+import { formatPrice } from '../utils/formatPrice'
 import './BestSellers.css'
 
-const burgers = [
-  {
-    id: 'classic',
-    name: 'THE CLASSIC',
-    description: 'Classic beef, fresh lettuce, tomato and house sauce.',
-    price: 12.90,
-    image: '/images/classic-burger.jpeg',
-  },
-  {
-    id: 'bacon',
-    name: 'SMOKE & BACON',
-    description: 'Smoky bacon, melted cheese and signature sauce.',
-    price: 15.90,
-    image: '/images/bacon-burger.jpeg',
-  },
-  {
-    id: 'chicken',
-    name: 'CRISPY CHICKEN',
-    description: 'Crispy chicken, fresh lettuce and creamy sauce.',
-    price: 13.90,
-    image: '/images/chicken-burger.jpeg',
-  },
-]
+const burgers = bestSellerIds.map(getProductById)
 
 function BestSellers({ onExplore }) {
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(price)
-
   return (
     <section className="best-sellers" id="menu">
       <div className="best-sellers-heading">

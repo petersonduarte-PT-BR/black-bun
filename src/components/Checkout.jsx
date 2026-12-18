@@ -1,40 +1,37 @@
 
-import { useContext, useState } from 'react'
-import { CartContext } from '../context/CartContext'
+import { useState } from 'react'
+import { useCart } from '../hooks/useCart'
+import { formatPrice } from '../utils/formatPrice'
 import './Checkout.css'
 
-function Checkout({ onBack }) {
-  const { state } = useContext(CartContext)
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    address: '',
-    city: '',
-    zip: '',
-  })
+// The form data is owned by App (see App.jsx) so it survives going back to the cart.
+function Checkout({
+  formData,
+  setFormData,
+  onBackToCart,
+  onBackToHome,
+  onOrderPlaced,
+}) {
+  const { items, subtotal, clearCart } = useCart()
 
   const [orderConfirmed, setOrderConfirmed] = useState(false)
 
-  const subtotal = state.items.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  )
-
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(price)
-
   function handleChange(event) {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value,
-    })
+    const { name, value } = event.target
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }))
   }
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    // The demo order is "placed": empty the cart (state and localStorage)
+    // and forget the typed details, then show the confirmation.
+    clearCart()
+    onOrderPlaced()
     setOrderConfirmed(true)
   }
 
@@ -45,7 +42,7 @@ function Checkout({ onBack }) {
           <h1>THANK YOU!</h1>
           <p>Your demo order has been confirmed.</p>
           <p>This is a portfolio demonstration. No real order was placed.</p>
-          <button onClick={onBack}>BACK TO HOME</button>
+          <button onClick={onBackToHome}>BACK TO HOME</button>
         </div>
       </section>
     )
@@ -53,7 +50,7 @@ function Checkout({ onBack }) {
 
   return (
     <section className="checkout-page">
-      <button className="back-button" onClick={onBack}>
+      <button className="back-button" onClick={onBackToCart}>
         ← BACK TO CART
       </button>
 
@@ -61,6 +58,9 @@ function Checkout({ onBack }) {
         <p>ALMOST THERE</p>
         <h1>CHECKOUT</h1>
         <span>Complete your details below.</span>
+        <p className="checkout-demo-notice">
+          Demo only — no real order will be placed or payment processed.
+        </p>
       </div>
 
       <div className="checkout-layout">
@@ -72,6 +72,7 @@ function Checkout({ onBack }) {
             <input
               type="text"
               name="name"
+              autoComplete="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="Your name"
@@ -84,6 +85,7 @@ function Checkout({ onBack }) {
             <input
               type="email"
               name="email"
+              autoComplete="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="your@email.com"
@@ -96,6 +98,7 @@ function Checkout({ onBack }) {
             <input
               type="text"
               name="address"
+              autoComplete="street-address"
               value={formData.address}
               onChange={handleChange}
               placeholder="Your street address"
@@ -109,6 +112,7 @@ function Checkout({ onBack }) {
               <input
                 type="text"
                 name="city"
+                autoComplete="address-level2"
                 value={formData.city}
                 onChange={handleChange}
                 placeholder="City"
@@ -121,6 +125,7 @@ function Checkout({ onBack }) {
               <input
                 type="text"
                 name="zip"
+                autoComplete="postal-code"
                 value={formData.zip}
                 onChange={handleChange}
                 placeholder="ZIP Code"
@@ -137,7 +142,7 @@ function Checkout({ onBack }) {
         <div className="order-summary">
           <h2>YOUR ORDER</h2>
 
-          {state.items.map((item) => (
+          {items.map((item) => (
             <div className="summary-item" key={item.id}>
               <span>
                 {item.name} × {item.quantity}

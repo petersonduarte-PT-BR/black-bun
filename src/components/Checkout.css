@@ -44,6 +44,23 @@
   font-size: 14px;
 }
 
+/* Subtle "demo only" notice. The extra class is needed because
+   ".checkout-heading p" above styles the small orange label. */
+.checkout-heading .checkout-demo-notice {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(232, 121, 50, 0.35);
+  border-radius: 4px;
+  color: #e87932;
+  font-size: 12px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
 .checkout-layout {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -91,6 +108,24 @@
 
 .checkout-form input::placeholder {
   color: #777;
+}
+
+/* When the browser autofills a field it paints a light background and dark text.
+   These rules keep the dark input look. They are two separate blocks on purpose:
+   if a browser does not know one selector, it drops the whole rule it is in. */
+.checkout-form input:-webkit-autofill,
+.checkout-form input:-webkit-autofill:hover,
+.checkout-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+  caret-color: white;
+  box-shadow: 0 0 0 1000px #242220 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.checkout-form input:autofill {
+  -webkit-text-fill-color: white;
+  caret-color: white;
+  box-shadow: 0 0 0 1000px #242220 inset;
 }
 
 .checkout-row {

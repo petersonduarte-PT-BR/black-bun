@@ -123,8 +123,14 @@
   line-height: 1;
 }
 
-.quantity-controls button:hover {
+.quantity-controls button:hover:not(:disabled) {
   background: #e87932;
+}
+
+/* The "+" button is disabled at MAX_QUANTITY (see context/cartRules.js). */
+.quantity-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .quantity-controls span {
